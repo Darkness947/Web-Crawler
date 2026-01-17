@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigilante Crawler // GUI</title>
+    <link rel="icon" type="image/png" href="/static/icon.png">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-grid"></div>
+    <div class="glow-orb"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="cyber-header">
+            <div class="logo-area">
+                <img src="/static/icon.png" alt="Logo" class="app-logo">
+                <div>
+                    <h1>VIGILANTE <span class="highlight">CRAWLER</span></h1>
+                    <p class="subtitle">AUTONOMOUS WEB INDEXER // SYSTEM ONLINE</p>
+                </div>
+            </div>
+            <div class="status-badge" id="status-badge">STANDBY</div>
+        </header>
+
+        <!-- Main Control Panel -->
+        <main class="dashboard">
+            
+            <!-- Controls Card -->
+            <section class="card control-panel">
+                <h2><span class="icon">⚙️</span> Mission Parameters</h2>
+                
+                <form id="crawl-form">
+                    <div class="input-group">
+                        <label>TARGET URL</label>
+                        <input type="url" id="url" placeholder="https://example.com" required value="http://books.toscrape.com">
+                    </div>
+
+                    <div class="row">
+                        <div class="input-group">
+                            <label>DEPTH</label>
+                            <input type="number" id="depth" value="2" min="1" max="10">
+                        </div>
+                        <div class="input-group">
+                            <label>DELAY (s)</label>
+                            <input type="number" id="delay" value="1.0" step="0.5" min="0">
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn primary" id="start-btn">INITIATE CRAWL</button>
+                        <button type="button" class="btn danger" id="stop-btn" disabled>ABORT</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Stats Card -->
+            <section class="card stats-panel">
+                <h2><span class="icon">📊</span> Telemetry</h2>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="label">PAGES</span>
+                        <span class="value" id="stat-pages">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">LINKS</span>
+                        <span class="value" id="stat-links">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">STATUS</span>
+                        <span class="value status-text" id="stat-status">IDLE</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="fill" id="progress-fill"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Terminal Output -->
+        <section class="terminal-container">
+            <div class="terminal-header">
+                <span>>_ SYSTEM LOGS</span>
+                <button id="clear-log" class="btn-small">CLEAR</button>
+            </div>
+            <div class="terminal-body" id="log-window">
+                <div class="log-line system">Welcome to Vigilante Crawler v2.0...</div>
+                <div class="log-line system">Waiting for command...</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
